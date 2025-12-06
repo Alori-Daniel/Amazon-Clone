@@ -1,15 +1,17 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Text, View } from "react-native";
 
 export default function Index() {
   const [data, setData] = useState();
-  useEffect(() => {
-    console.log(process.env.EXPO_PUBLIC_API_URL);
-    fetch(`${process.env.EXPO_PUBLIC_API_URL}/articles`)
-      .then((res) => res.json())
-      .then((data) => setData(data));
-    console.log(data);
-  }, []);
+
+  // useEffect(() => {
+  //   console.log(process.env.EXPO_PUBLIC_API_URL);
+  //   fetch(`${process.env.EXPO_PUBLIC_API_URL}/articles`)
+  //     .then((res) => res.json())
+  //     .then((data) => setData(data));
+  //   console.log(data);
+  // }, []);
+
   return (
     <View
       style={{
