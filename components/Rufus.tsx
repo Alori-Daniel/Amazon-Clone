@@ -29,7 +29,7 @@ const Rufus = () => {
 
   const onPhrasePress = async (phrase: string) => {
     if (callStatus !== CALL_STATUS.ACTIVE) {
-      await startCall("workflow");
+      await startCall("assistant");
     }
 
     send(phrase);
@@ -110,7 +110,7 @@ const Rufus = () => {
 
             <TouchableOpacity
               className="ml-2"
-              onPress={() => startCall("workflow")}
+              onPress={() => startCall("assistant")}
             >
               <Ionicons name={"mic-outline"} size={24} color="#2563eb" />
             </TouchableOpacity>

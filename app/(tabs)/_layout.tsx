@@ -3,7 +3,7 @@ import { StyledTabs } from "@/components/navigation/tabs";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs, useRouter } from "expo-router";
 import React from "react";
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 
 const Layout = () => {
   const router = useRouter();
@@ -54,7 +54,9 @@ const Layout = () => {
         listeners={() => ({
           tabPress: (e) => {
             e.preventDefault();
-            router.push("/(modal)/rufus");
+            router.push(
+              `${Platform.OS === "ios" ? "/(modal)/rufus" : "/(modal)/rufusandroid"}`
+            );
           },
         })}
       />

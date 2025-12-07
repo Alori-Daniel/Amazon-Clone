@@ -4,6 +4,7 @@ import { ClerkLoaded, ClerkProvider } from "@clerk/clerk-expo";
 import { tokenCache } from "@clerk/clerk-expo/token-cache";
 import { Ionicons } from "@expo/vector-icons";
 import { DefaultTheme, ThemeProvider } from "@react-navigation/native";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack, useRouter } from "expo-router";
 import { Text, TouchableOpacity, useColorScheme } from "react-native";
 const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY!;
@@ -11,6 +12,14 @@ if (!publishableKey) {
   throw new Error("Missing publishable key");
 }
 
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false,
+      staleTime: 60 * 1000,
+    },
+  },
+});
 // function VerifyEmailScreen() {}
 const InitialLayout = () => {
   const router = useRouter();
@@ -102,6 +111,28 @@ const InitialLayout = () => {
           },
         }}
       />
+      <Stack.Screen
+        name="(modal)/rufusandroid"
+        options={{
+          title: "Rufus",
+          headerTintColor: "#000",
+          headerStyle: {
+            backgroundColor: "#FFF",
+          },
+          presentation: "formSheet",
+          headerLeft: () => (
+            <TouchableOpacity onPress={() => router.dismiss()}>
+              <Ionicons name="close" size={34} color={"text-gray-400"} />
+            </TouchableOpacity>
+          ),
+          sheetAllowedDetents: [0.45, 0.95],
+          sheetInitialDetentIndex: 0,
+          sheetGrabberVisible: true,
+          contentStyle: {
+            backgroundColor: "#fff",
+          },
+        }}
+      />
     </StyledStack>
   );
 };
@@ -110,11 +141,13 @@ export default function RootLayout() {
   return (
     <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
       <ClerkLoaded>
-        <ThemeProvider
-          value={colorScheme === "dark" ? DefaultTheme : DefaultTheme}
-        >
-          <InitialLayout />
-        </ThemeProvider>
+        <QueryClientProvider client={queryClient}>
+          <ThemeProvider
+            value={colorScheme === "dark" ? DefaultTheme : DefaultTheme}
+          >
+            <InitialLayout />
+          </ThemeProvider>
+        </QueryClientProvider>
       </ClerkLoaded>
     </ClerkProvider>
   );

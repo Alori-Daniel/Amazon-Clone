@@ -36,14 +36,20 @@ export const getArticleById = async (id: number): Promise<Article> => {
   return response.json();
 };
 
-export const createOrder = async (items: (Article & { quantity: number })[], token: string) => {
+export const createOrder = async (
+  items: (Article & { quantity: number })[],
+  token: string
+) => {
   const response = await fetch(`${API_URL}/orders`, {
-    method: 'POST',
+    method: "POST",
     body: JSON.stringify({
-      items: items.map((item) => ({ articleId: item.id, quantity: item.quantity })),
+      items: items.map((item) => ({
+        articleId: item.id,
+        quantity: item.quantity,
+      })),
     }),
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
   });
@@ -52,10 +58,10 @@ export const createOrder = async (items: (Article & { quantity: number })[], tok
 
 export const createPaymentIntent = async (amount: number, email: string) => {
   const response = await fetch(`${API_URL}/orders/payment-sheet`, {
-    method: 'POST',
-    body: JSON.stringify({ amount, currency: 'usd', email }),
+    method: "POST",
+    body: JSON.stringify({ amount, currency: "usd", email }),
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
   });
   return response.json();

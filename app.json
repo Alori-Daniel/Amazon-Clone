@@ -11,6 +11,11 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.amazon.mobile",
+      "icon": {
+        "dark": "./assets/images/appicon.png",
+        "light": "./assets/images/appicon.png",
+        "tinted": "./assets/images/appicon.png"
+      },
       "infoPlist": {
         "UIBackgroundModes": ["voip"],
         "NSCameraUsageDescription": "This app uses the camera to let user put a phot in his profile page.",

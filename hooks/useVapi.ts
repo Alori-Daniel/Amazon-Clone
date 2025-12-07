@@ -40,13 +40,15 @@ export function useVapi() {
         message.type === MessageTypeEnum.TRANSCRIPT &&
         message.transcriptType === TranscriptMessageTypeEnum.FINAL
       ) {
+        console.log("add message", message);
+
         setMessages((prev) => [...prev, message]);
       }
     };
 
     const onError = (e: any) => {
       setCallStatus(CALL_STATUS.INACTIVE);
-      console.error(e);
+      console.error("Error", e);
     };
 
     vapi.on("call-start", onCallStartHandler);
@@ -94,6 +96,7 @@ export function useVapi() {
     vapi.setMuted(value);
   };
   const isMuted = vapi.isMuted;
+  console.log("is");
 
   const send = async (msg: any) => {
     const message: Message = {
