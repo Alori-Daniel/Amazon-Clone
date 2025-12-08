@@ -1,16 +1,17 @@
-import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-import { Pressable, TextInput, TouchableOpacity, View } from 'react-native';
-import { useMMKVBoolean } from 'react-native-mmkv';
-import Animated, { FadeInLeft, FadeOutLeft } from 'react-native-reanimated';
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
+import { Pressable, TextInput, TouchableOpacity, View } from "react-native";
+import { useMMKVBoolean } from "react-native-mmkv";
+import Animated, { FadeInLeft, FadeOutLeft } from "react-native-reanimated";
 
-const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity);
+const AnimatedTouchableOpacity =
+  Animated.createAnimatedComponent(TouchableOpacity);
 interface SearchBarProps {
   withBackButton?: boolean;
 }
 const SearchBar = ({ withBackButton = false }: SearchBarProps) => {
   const router = useRouter();
-  const [showOverlay, setShowOverlay] = useMMKVBoolean('vapi.overlay');
+  const [showOverlay, setShowOverlay] = useMMKVBoolean("vapi.overlay");
 
   const onBackPress = () => {
     if (showOverlay) {
@@ -23,7 +24,11 @@ const SearchBar = ({ withBackButton = false }: SearchBarProps) => {
   return (
     <View className="flex-1 flex-row items-center bg-dark min-h-36 pt-safe px-3">
       {(withBackButton || showOverlay) && (
-        <AnimatedTouchableOpacity onPress={onBackPress} entering={FadeInLeft} exiting={FadeOutLeft}>
+        <AnimatedTouchableOpacity
+          onPress={onBackPress}
+          entering={FadeInLeft}
+          exiting={FadeOutLeft}
+        >
           <Ionicons name="arrow-back" size={24} color="white" />
         </AnimatedTouchableOpacity>
       )}

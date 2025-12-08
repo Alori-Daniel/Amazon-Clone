@@ -1,11 +1,19 @@
+import VapiOverlay from "@/components/VapiOverlay";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
+import { useMMKVBoolean } from "react-native-mmkv";
 
 const Page = () => {
+  const [showOverlay, setShowOverlay] = useMMKVBoolean("vapi.overlay");
+
   return (
-    <View>
-      <Text>Page</Text>
-    </View>
+    <>
+      {showOverlay && <VapiOverlay />}
+
+      <View>
+        <Text>Page</Text>
+      </View>
+    </>
   );
 };
 

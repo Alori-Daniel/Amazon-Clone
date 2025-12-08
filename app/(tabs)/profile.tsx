@@ -5,10 +5,12 @@ import {
   useSignIn,
   useUser,
 } from "@clerk/clerk-expo";
-import { Link, useLocalSearchParams, useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
+import { Link, Stack, useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  Image,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -82,6 +84,22 @@ const Page = () => {
 
   return (
     <View className="flex-1">
+      <Stack.Screen
+        options={{
+          headerLeft: () => (
+            <Image
+              source={require("@/assets/images/amazon-logo-white.png")}
+              style={{ width: 100, height: 30 }}
+            />
+          ),
+          headerRight: () => (
+            <View className="flex-row items-center gap-6 pr-4">
+              <Ionicons name="settings-outline" size={24} color="white" />
+              <Ionicons name="search-outline" size={24} color="white" />
+            </View>
+          ),
+        }}
+      />
       <SignedOut>
         {error && (
           <View className="px-8 pt-8">

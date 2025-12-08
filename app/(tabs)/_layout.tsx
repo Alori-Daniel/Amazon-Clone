@@ -1,5 +1,6 @@
 import CustomTabBar from "@/components/navigation/CustomTabBar";
 import { StyledTabs } from "@/components/navigation/tabs";
+import SearchBar from "@/components/SearchBar";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs, useRouter } from "expo-router";
 import React from "react";
@@ -13,7 +14,7 @@ const Layout = () => {
       tabBar={(props) => <CustomTabBar {...props} />}
     >
       <Tabs.Screen
-        name="index"
+        name="(index)"
         options={{
           title: "Home",
           headerShown: false,
@@ -34,7 +35,7 @@ const Layout = () => {
       <Tabs.Screen
         name="cart"
         options={{
-          title: "Cart",
+          header: () => <SearchBar />,
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="cart-outline" color={color} size={size} />
           ),

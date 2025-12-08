@@ -6,7 +6,17 @@ import { Ionicons } from "@expo/vector-icons";
 import { DefaultTheme, ThemeProvider } from "@react-navigation/native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack, useRouter } from "expo-router";
+import { cssInterop } from "nativewind";
 import { Text, TouchableOpacity, useColorScheme } from "react-native";
+
+cssInterop(Ionicons, {
+  className: {
+    target: false,
+    nativeStyleToProp: {
+      color: true,
+    },
+  },
+});
 const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY!;
 if (!publishableKey) {
   throw new Error("Missing publishable key");
